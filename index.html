@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>🌸 母亲节快乐 🌸</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #ff9a9e 60%, #fecfef 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 18s ease infinite;
+            font-family: "PingFang SC", "Microsoft YaHei", "Noto Serif SC", "Helvetica Neue", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 0%; }
+            25% { background-position: 100% 0%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        /* 飘落花瓣容器 */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            top: -10%;
+            font-size: 1.8rem;
+            animation: petalFall linear infinite;
+            opacity: 0;
+            will-change: transform;
+        }
+
+        @keyframes petalFall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* 主卡片 */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 32px;
+            padding: 3rem 2rem 2.5rem;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.5);
+            text-align: center;
+            animation: cardFloat 4s ease-in-out infinite alternate;
+            transition: transform 0.2s;
+        }
+
+        @keyframes cardFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-12px); }
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #c2185b;
+            margin-bottom: 0.3rem;
+            text-shadow: 0 4px 15px rgba(194, 24, 91, 0.25);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #ad1457;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 20px;
+            padding: 1.8rem 1.2rem;
+            margin: 1.5rem 0 1.8rem;
+            border-left: 4px solid #e91e63;
+            text-align: left;
+            min-height: 120px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .message {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #4a1525;
+            font-weight: 500;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.3em;
+            background-color: #d81b60;
+            margin-left: 3px;
+            vertical-align: text-bottom;
+            animation: blink 0.9s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .btn {
+            background: #f06292;
+            border: none;
+            color: white;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(240, 98, 146, 0.5);
+            transition: all 0.25s ease;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.94);
+            box-shadow: 0 5px 15px rgba(240, 98, 146, 0.4);
+            background: #ec407a;
+        }
+
+        .footer-note {
+            position: relative;
+            z-index: 10;
+            margin-top: 30px;
+            color: rgba(120, 50, 60, 0.7);
+            font-size: 0.95rem;
+            text-shadow: 0 1px 3px white;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* 点击飘出的爱心 */
+        .click-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2.5rem;
+            z-index: 100;
+            animation: popUp 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            will-change: transform, opacity;
+        }
+
+        @keyframes popUp {
+            0% {
+                transform: translateY(0) scale(0.2);
+                opacity: 1;
+            }
+            60% {
+                transform: translateY(-80px) scale(1.3);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-160px) scale(0.6);
+                opacity: 0;
+            }
+        }
+
+        /* 手机适配 */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            .message {
+                font-size: 1.25rem;
+            }
+            .card {
+                padding: 2rem 1.5rem;
+            }
+            .btn {
+                padding: 14px 28px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 主卡片 -->
+    <div class="card">
+        <h1>🌸 妈妈</h1>
+        <div class="subtitle">2026 · 母亲节快乐</div>
+        <div class="message-box">
+            <div class="message" id="typedMessage"></div>
+        </div>
+        <button class="btn" id="loveBtn">✨ 点我送祝福 ✨</button>
+    </div>
+
+    <div class="footer-note">
+        💗 愿岁月不败美人，愿时光温柔以待 💗
+    </div>
+
+    <script>
+        (function() {
+            // ========== 1. 打字效果 ==========
+            const messageLines = [
+                "小时候，您是超级英雄。",
+                "长大后，您是我最想守护的人。",
+                "妈妈，节日快乐，",
+                "每一天都要快乐。",
+                "🌸 我永远爱您 🌸"
+            ];
+            const typedEl = document.getElementById('typedMessage');
+            let lineIndex = 0;
+            let charIndex = 0;
+            let currentLine = '';
+            let isTyping = true;
+
+            function typeNextChar() {
+                if (lineIndex >= messageLines.length) {
+                    // 打完所有文字，移除光标
+                    removeCursor();
+                    return;
+                }
+                
+                if (charIndex < messageLines[lineIndex].length) {
+                    currentLine += messageLines[lineIndex].charAt(charIndex);
+                    typedEl.innerHTML = currentLine + '<span class="cursor"></span>';
+                    charIndex++;
+                    setTimeout(typeNextChar, 70);
+                } else {
+                    // 一行结束，换行
+                    currentLine += '<br>';
+                    typedEl.innerHTML = currentLine + '<span class="cursor"></span>';
+                    lineIndex++;
+                    charIndex = 0;
+                    setTimeout(typeNextChar, 150); // 行间停顿
+                }
+            }
+
+            function removeCursor() {
+                const cursor = document.querySelector('.cursor');
+                if (cursor) cursor.remove();
+            }
+
+            // 延迟半秒开始打字
+            setTimeout(typeNextChar, 600);
+
+            // ========== 2. 飘落花瓣 ==========
+            const petalEmojis = ['🌸', '💮', '🌷', '💗', '🩷', '✿', '🌺'];
+            const container = document.createElement('div');
+            container.className = 'petals-container';
+            document.body.appendChild(container);
+
+            function createPetal() {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+                
+                // 随机起点
+                const startX = Math.random() * 100;
+                petal.style.left = startX + '%';
+                
+                // 随机大小
+                const size = Math.random() * 1.5 + 1.2;
+                petal.style.fontSize = size + 'rem';
+                
+                // 随机动画时长
+                const duration = Math.random() * 6 + 7;
+                petal.style.animationDuration = duration + 's';
+                
+                // 随机延迟（避免同时出现）
+                petal.style.animationDelay = Math.random() * 2 + 's';
+                
+                container.appendChild(petal);
+                
+                // 动画结束后移除元素
+                petal.addEventListener('animationend', () => {
+                    petal.remove();
+                });
+            }
+
+            // 初始批量生成一些花瓣
+            for (let i = 0; i < 8; i++) {
+                setTimeout(createPetal, i * 200);
+            }
+            // 持续生成
+            setInterval(createPetal, 800);
+
+            // ========== 3. 点击爱心特效 ==========
+            function spawnHeart(x, y) {
+                const heart = document.createElement('div');
+                heart.className = 'click-heart';
+                const heartEmojis = ['💖', '💕', '💗', '💝', '🌸', '✨', '🌺', '🩷'];
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+                document.body.appendChild(heart);
+                
+                heart.addEventListener('animationend', () => {
+                    heart.remove();
+                });
+            }
+
+            // 按钮点击
+            document.getElementById('loveBtn').addEventListener('click', function(e) {
+                e.stopPropagation();
+                const rect = this.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                // 从按钮位置爆出多个爱心
+                for (let i = 0; i < 12; i++) {
+                    setTimeout(() => {
+                        const offsetX = (Math.random() - 0.5) * 80;
+                        const offsetY = (Math.random() - 0.5) * 40;
+                        spawnHeart(centerX + offsetX, centerY + offsetY);
+                    }, i * 30);
+                }
+            });
+
+            // 页面任意位置点击也出爱心
+            document.body.addEventListener('click', function(e) {
+                // 避免按钮点击重复触发（按钮已经处理）
+                if (e.target.id === 'loveBtn') return;
+                spawnHeart(e.clientX, e.clientY);
+            });
+
+            // 移动端触摸支持
+            document.body.addEventListener('touchstart', function(e) {
+                const touch = e.touches[0];
+                if (!touch) return;
+                if (e.target.id === 'loveBtn') return; // 按钮自己处理
+                spawnHeart(touch.clientX, touch.clientY);
+            }, { passive: true });
+
+            // ========== 4. 动态日期提示（可选） ==========
+            // 确保年份为2026（但也适应未来）
+            const yearSpan = document.querySelector('.subtitle');
+            if (yearSpan) {
+                const now = new Date();
+                const currentYear = now.getFullYear();
+                // 如果是2026年5月则保留，否则显示当年
+                if (currentYear !== 2026) {
+                    yearSpan.textContent = currentYear + ' · 母亲节快乐';
+                }
+            }
+
+        })();
+    </script>
+</body>
+</html>
